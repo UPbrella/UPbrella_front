@@ -433,6 +433,7 @@
   "qrScan.return": "Return",
   "qrScan.photo": "Read QR from photo",
   "qrScan.photoError": "Could not read a QR from this photo. Please choose another image.",
+  "qrScan.photoSelect": "Choose photo",
   "admin.menu.banners": "Banners",
   "admin.menu.campaign": "Stamp Tour",
   "admin.umbrella.col.unknownCount": "Unlocated",

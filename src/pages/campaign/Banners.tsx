@@ -27,7 +27,7 @@ export default function Banners() {
   });
   if (!data?.length) return null;
   return (
-    <aside aria-label="이벤트 안내" className="mx-auto max-w-[1000px] p-16 flex flex-col gap-8">
+    <aside aria-label="이벤트 안내" className="mx-auto max-w-[1000px] p-16 flex flex-col gap-2">
       {data.map((b) =>
         b.targetUrl.startsWith("/") ? (
           <Link key={b.id} to={b.targetUrl}>

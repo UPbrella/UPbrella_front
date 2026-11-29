@@ -169,13 +169,16 @@ const QrScanPage = () => {
   };
 
   return (
-    <div className="flex flex-col gap-[16px] mx-auto py-24 w-full max-w-[480px]">
-      <div>
-        <h1 className="font-semibold text-gray-700 text-20">{t("qrScan.title")}</h1>
-        <p className="mt-4 text-gray-600 text-14">{t("qrScan.desc")}</p>
+    // 모바일: 제목 → 카메라 → 사진·결과 한 줄 / 데스크톱: 왼쪽 카메라, 오른쪽 제목·사진·결과
+    <div className="flex flex-col gap-5 mx-auto py-20 w-full max-w-[480px] xl:grid xl:grid-cols-[480px_1fr] xl:grid-rows-[auto_1fr] xl:gap-x-10 xl:gap-y-6 xl:items-start xl:max-w-[1040px] xl:py-40">
+      <div className="xl:col-start-2 xl:row-start-1">
+        <h1 className="font-semibold text-black text-24 leading-36 xl:text-32 xl:leading-40">
+          {t("qrScan.title")}
+        </h1>
+        <p className="mt-4 text-gray-600 text-15 leading-22">{t("qrScan.desc")}</p>
       </div>
 
-      <div className="overflow-hidden relative bg-black rounded-20 aspect-square">
+      <div className="overflow-hidden relative bg-black rounded-12 aspect-square xl:col-start-1 xl:row-start-1 xl:row-span-2">
         <video ref={videoRef} className="object-cover w-full h-full" muted playsInline />
 
         {frozenFrame && (
@@ -183,13 +186,13 @@ const QrScanPage = () => {
         )}
 
         {hasError && (
-          <div className="flex absolute inset-0 flex-col gap-[12px] justify-center items-center p-24 text-center text-white bg-black">
-            <p className="font-semibold text-15">{t("qrScan.error")}</p>
-            <p className="text-gray-400 text-14">{t(cameraGuideKey())}</p>
+          <div className="flex absolute inset-0 flex-col gap-3 justify-center items-center p-24 text-center text-white bg-black">
+            <p className="font-semibold text-15 leading-22">{t("qrScan.error")}</p>
+            <p className="text-gray-400 text-14 leading-20">{t(cameraGuideKey())}</p>
             {/* iOS 앱은 거부 후 같은 페이지에서 재요청이 막혀 새로고침해야 다시 물어봄 */}
             <button
               type="button"
-              className="py-8 px-16 font-semibold rounded-8 bg-primary-500 text-14"
+              className="px-16 h-40 font-semibold rounded-8 bg-primary-500 text-14"
               onClick={() => window.location.reload()}
             >
               {t("qrScan.retry")}
@@ -198,52 +201,69 @@ const QrScanPage = () => {
         )}
       </div>
 
-      <label className="flex flex-col gap-8 text-14">
-        {t("qrScan.photo")}
-        <input
-          type="file"
-          accept="image/*"
-          disabled={photoBusy}
-          onChange={(event) => {
-            scanPhoto(event.target.files?.[0]);
-            event.target.value = "";
-          }}
-        />
-      </label>
-      {photoError && <p role="alert">{t("qrScan.photoError")}</p>}
-
-      {isInvalid && !scanned && (
-        <p className="text-center text-primary-600 text-14">{t("qrScan.invalid")}</p>
-      )}
-
-      {scanned && (
-        <div className="flex flex-col gap-[12px] p-20 rounded-20 bg-primary-200">
-          <p className="font-semibold text-center text-gray-700 text-16">
-            {scanned.kind === "rent"
-              ? t("qrScan.confirm", { id: scanned.umbrellaId })
-              : t("qrScan.returnConfirm")}
-          </p>
-          <div className="flex gap-[8px]">
-            <button
-              type="button"
-              className="flex-1 py-12 font-semibold text-gray-700 bg-white rounded-8 text-15"
-              onClick={start}
-            >
-              {t("qrScan.rescan")}
-            </button>
-            <button
-              type="button"
-              className="flex-1 py-12 font-semibold text-white rounded-8 bg-primary-500 text-15"
-              onClick={() => {
-                track("qr_confirm", { kind: scanned.kind });
-                navigate(scanned.path);
+      <div className="flex flex-col gap-4 xl:col-start-2 xl:row-start-2">
+        <div className="flex flex-col gap-3 p-20 bg-white rounded-12 border border-gray-200 border-solid">
+          <p className="font-semibold text-black text-16 leading-24">{t("qrScan.photo")}</p>
+          {/* 기본 파일 input은 숨기고 버튼 모양 label로 연다 */}
+          <label
+            className={`flex justify-center items-center w-full h-48 font-semibold rounded-8 border border-solid text-16 leading-24 ${
+              photoBusy
+                ? "border-gray-300 text-gray-500 cursor-default"
+                : "border-primary-500 text-primary-500 cursor-pointer"
+            }`}
+          >
+            {t("qrScan.photoSelect")}
+            <input
+              type="file"
+              accept="image/*"
+              className="hidden"
+              disabled={photoBusy}
+              onChange={(event) => {
+                scanPhoto(event.target.files?.[0]);
+                event.target.value = "";
               }}
-            >
-              {scanned.kind === "rent" ? t("qrScan.rent") : t("qrScan.return")}
-            </button>
-          </div>
+            />
+          </label>
+          {photoError && (
+            <p role="alert" className="text-primary-700 text-14 leading-20">
+              {t("qrScan.photoError")}
+            </p>
+          )}
         </div>
-      )}
+
+        {isInvalid && !scanned && (
+          <p className="text-center text-primary-700 text-14 leading-20">{t("qrScan.invalid")}</p>
+        )}
+
+        {scanned && (
+          <div className="flex flex-col gap-3 p-20 rounded-12 border border-solid bg-primary-100 border-primary-300">
+            <p className="font-semibold text-center text-gray-700 text-16 leading-24">
+              {scanned.kind === "rent"
+                ? t("qrScan.confirm", { id: scanned.umbrellaId })
+                : t("qrScan.returnConfirm")}
+            </p>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                className="flex-1 h-48 font-semibold text-gray-700 bg-white rounded-8 border border-gray-300 border-solid text-16"
+                onClick={start}
+              >
+                {t("qrScan.rescan")}
+              </button>
+              <button
+                type="button"
+                className="flex-1 h-48 font-semibold text-white rounded-8 bg-primary-500 text-16"
+                onClick={() => {
+                  track("qr_confirm", { kind: scanned.kind });
+                  navigate(scanned.path);
+                }}
+              >
+                {scanned.kind === "rent" ? t("qrScan.rent") : t("qrScan.return")}
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 };

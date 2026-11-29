@@ -14,7 +14,7 @@ export default function DevelopmentLogin() {
   const setIsLogin = useAuthStore((s) => s.setIsLogin);
   return (
     <form
-      className="mx-auto max-w-[400px] p-20 border rounded-12 flex flex-col gap-12 bg-white"
+      className="mx-auto max-w-[400px] p-20 border rounded-12 flex flex-col gap-3 bg-white"
       onSubmit={async (e) => {
         e.preventDefault();
         setBusy(true);

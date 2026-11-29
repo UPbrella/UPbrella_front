@@ -34,7 +34,7 @@ export default function QuickNavigation() {
             key={item.path}
             to={item.path}
             className={({ isActive }) =>
-              `flex flex-col items-center gap-4 py-8 px-20 ${
+              `flex flex-col items-center gap-1 py-8 px-20 ${
                 isActive ? "text-primary-500" : "text-gray-600"
               }`
             }
