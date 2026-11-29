@@ -89,33 +89,6 @@ export function StoreCard({ store, umbrellaCount }: StoreCardProps) {
 
 ---
 
-## eslint-plugin-boundaries Config
+## 강제 장치
 
-```json
-{
-  "plugins": ["boundaries"],
-  "settings": {
-    "boundaries/elements": [
-      { "type": "app", "pattern": "src/app/*" },
-      { "type": "pages", "pattern": "src/pages/*" },
-      { "type": "widgets", "pattern": "src/widgets/*" },
-      { "type": "features", "pattern": "src/features/*" },
-      { "type": "entities", "pattern": "src/entities/*" },
-      { "type": "shared", "pattern": "src/shared/*" }
-    ],
-    "boundaries/dependency-nodes": ["import"]
-  },
-  "rules": {
-    "boundaries/element-types": [2, {
-      "default": "disallow",
-      "rules": [
-        { "from": "app", "allow": ["pages", "widgets", "features", "entities", "shared"] },
-        { "from": "pages", "allow": ["widgets", "features", "entities", "shared"] },
-        { "from": "widgets", "allow": ["features", "entities", "shared"] },
-        { "from": "features", "allow": ["entities", "shared"] },
-        { "from": "entities", "allow": ["shared"] }
-      ]
-    }]
-  }
-}
-```
+레이어 경계는 `biome.json`의 `overrides` → `noRestrictedImports`로 검사한다(warn). `pnpm check`에서 "상위 계층을 import할 수 없습니다" 경고가 나오면 위반이다.
