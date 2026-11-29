@@ -137,9 +137,15 @@ export const LAYOUT_ROUTES_URL = {
 
 export const LAYOUT_ROUTES: TRoute[] = Object.values(LAYOUT_ROUTES_URL);
 
+// 헤더 있는 로그인 필요 라우트
+export const PRIVATE_LAYOUT_ROUTES_URL = {
+  stamp: { name: "common.nav.stamp", path: () => "/stamp", component: CampaignPage },
+} as const;
+
+export const PRIVATE_LAYOUT_ROUTES: TRoute[] = Object.values(PRIVATE_LAYOUT_ROUTES_URL);
+
 // Not layout routes (no header/footer, behind auth)
 export const NOT_LAYOUT_ROUTES_URL = {
-  stamp: { name: "common.nav.stamp", path: () => "/stamp", component: CampaignPage },
   rent: {
     name: "routes.notLayout.rentForm",
     path: (id = ":id") => `/rent/form/${id}`,

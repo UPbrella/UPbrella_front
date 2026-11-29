@@ -7,6 +7,7 @@ import {
   ADMIN_ROUTES,
   LAYOUT_ROUTES,
   NOT_LAYOUT_ROUTES,
+  PRIVATE_LAYOUT_ROUTES,
   BACKGROUND_IMAGE_ROUTES,
   BASIC_ROUTES,
 } from "@/app/router/routes";
@@ -64,6 +65,16 @@ function App() {
                         </AdminWrapper>
                       }
                     />
+                  );
+                })}
+              </Route>
+            </Route>
+
+            <Route element={<MainLayout />}>
+              <Route element={<PrivateRoutes />}>
+                {PRIVATE_LAYOUT_ROUTES.map((route) => {
+                  return (
+                    <Route key={route.name} path={route.path()} element={<route.component />} />
                   );
                 })}
               </Route>

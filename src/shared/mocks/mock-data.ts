@@ -441,3 +441,76 @@ export const mockRentPassword = wrap({
 export const mockLockerCount = wrap({
   password: "5678",
 } satisfies TRentPassword);
+
+// ── 스탬프 투어 ──
+
+export const mockCampaign = wrap({
+  settings: { title: "업브렐라 스탬프 투어", enabled: true, returnDeadlineDays: 3 },
+  balance: 3,
+  stampLimit: 10,
+  rewardThreshold: 5,
+  rewardEligible: false,
+  missions: [
+    {
+      code: "FIRST_RENT",
+      title: "우산 대여하기",
+      description: "우산을 빌리면 스탬프 1개",
+      completed: true,
+      awardCount: 2,
+    },
+    {
+      code: "ON_TIME_RETURN",
+      title: "기한 내 반납하기",
+      description: "3일 안에 반납하면 스탬프 1개",
+      completed: true,
+      awardCount: 1,
+    },
+    {
+      code: "SURVEY",
+      title: "1분 설문 참여",
+      description: "설문에 답하면 스탬프 1개",
+      completed: false,
+    },
+  ],
+  ledger: [
+    { id: 1, mission: "FIRST_RENT", awardedAt: "2026-11-20T10:00:00", userId: 1, amount: 1 },
+    { id: 2, mission: "ON_TIME_RETURN", awardedAt: "2026-11-21T18:00:00", userId: 1, amount: 1 },
+    { id: 3, mission: "FIRST_RENT", awardedAt: "2026-11-25T09:30:00", userId: 1, amount: 1 },
+  ],
+});
+
+export const mockAdminBanners = wrap([
+  {
+    id: 1,
+    title: "스탬프 투어 안내",
+    imageUrl: "https://placehold.co/600x200/png",
+    targetUrl: "/stamp",
+    displayOrder: 1,
+    enabled: true,
+    startsAt: "2026-11-01T00:00:00",
+    endsAt: "2026-12-31T23:59:00",
+  },
+  {
+    id: 2,
+    title: "제휴 카페 이벤트",
+    imageUrl: "https://placehold.co/600x200/png",
+    targetUrl: "https://upbrella.co.kr",
+    displayOrder: 2,
+    enabled: false,
+    startsAt: null,
+    endsAt: null,
+  },
+]);
+
+export const mockCampaignSettings = wrap({
+  title: "업브렐라 스탬프 투어",
+  enabled: true,
+  returnDeadlineDays: 3,
+});
+
+export const mockCampaignAwards = wrap([
+  { id: 1, mission: "FIRST_RENT", awardedAt: "2026-11-20T10:00:00", userId: 1, amount: 1 },
+  { id: 2, mission: "ON_TIME_RETURN", awardedAt: "2026-11-21T18:00:00", userId: 1, amount: 1 },
+  { id: 3, mission: "SURVEY", awardedAt: "2026-11-22T12:00:00", userId: 2, amount: 1 },
+  { id: 4, mission: "FIRST_RENT", awardedAt: "2026-11-25T09:30:00", userId: 3, amount: 1 },
+]);
