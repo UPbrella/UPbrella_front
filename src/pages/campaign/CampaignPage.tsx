@@ -15,7 +15,16 @@ export type Award = {
 type Dashboard = {
   settings: Settings;
   balance: number;
-  missions: { code: string; title: string; description: string; completed: boolean }[];
+  stampLimit?: number;
+  rewardThreshold?: number;
+  rewardEligible?: boolean;
+  missions: {
+    code: string;
+    title: string;
+    description: string;
+    completed: boolean;
+    awardCount?: number;
+  }[];
   ledger: Award[];
 };
 export default function CampaignPage() {
@@ -32,7 +41,7 @@ export default function CampaignPage() {
     mutationFn: () => $axios.post("/campaign/survey", { easeOfUse, satisfaction, feedback }),
     onSuccess: () => {
       client.invalidateQueries({ queryKey: ["campaign"] });
-      toast.success("설문 제출 완료! 스탬프가 적립되었습니다.");
+      toast.success("설문을 제출했습니다.");
     },
     onError: () => toast.error("설문을 제출하지 못했습니다. 다시 시도해 주세요."),
   });
@@ -49,15 +58,25 @@ export default function CampaignPage() {
       <div className="p-20 bg-primary-100 rounded-12">
         <p>나의 스탬프</p>
         <strong className="text-32">{data.balance}개</strong>
+        {data.rewardThreshold != null && data.stampLimit != null && (
+          <>
+            <p>
+              스탬프 {data.rewardThreshold}개 달성 시 업브렐라 제휴 카페 쿠폰을 1인 1회 지급합니다.
+            </p>
+            <p>전체 미션을 합쳐 1인 최대 {data.stampLimit}개까지 적립할 수 있습니다.</p>
+            {data.rewardEligible && <p className="font-bold">쿠폰 지급 기준을 달성했어요.</p>}
+          </>
+        )}
       </div>
       {!data.settings.enabled && <p>스탬프 투어가 아직 시작되지 않았습니다.</p>}
       {data.missions.map((m) => (
         <article key={m.code} className="border rounded-12 p-16">
           <h2 className="font-bold">
-            {m.completed ? "✓ " : "○ "}
+            {m.awardCount == null && (m.completed ? "✓ " : "○ ")}
             {m.title}
           </h2>
           <p>{m.description}</p>
+          {m.awardCount != null && <p>지금까지 {m.awardCount}회 적립</p>}
         </article>
       ))}
       {data.settings.enabled && !data.missions.find((m) => m.code === "SURVEY")?.completed && (
