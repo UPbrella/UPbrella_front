@@ -25,6 +25,10 @@ import {
   mockReturnUmbrella,
   mockRentPassword,
   mockLockerCount,
+  mockCampaign,
+  mockAdminBanners,
+  mockCampaignSettings,
+  mockCampaignAwards,
 } from "./mock-data";
 
 type MockRoute = {
@@ -120,6 +124,12 @@ const routes: MockRoute[] = [
   { method: "post", pattern: /^\/rent$/, response: mockRentPassword },
   { method: "patch", pattern: /^\/rent$/, response: null },
   { method: "patch", pattern: /^\/lockers\/\d+$/, response: mockLockerCount },
+
+  // ── 스탬프 투어 ──
+  { method: "get", pattern: /^\/campaign$/, response: mockCampaign },
+  { method: "get", pattern: /^\/admin\/banners$/, response: mockAdminBanners },
+  { method: "get", pattern: /^\/admin\/campaign\/settings$/, response: mockCampaignSettings },
+  { method: "get", pattern: /^\/admin\/campaign\/awards$/, response: mockCampaignAwards },
 ];
 
 function stripBase(url: string, baseURL?: string): string {
