@@ -1,3 +1,4 @@
+import QuickNavigation from "@/pages/campaign/QuickNavigation";
 import { Suspense } from "react";
 import { Route, Routes } from "react-router-dom";
 import { MainLayout } from "@/app/layouts";
@@ -6,6 +7,7 @@ import {
   ADMIN_ROUTES,
   LAYOUT_ROUTES,
   NOT_LAYOUT_ROUTES,
+  PRIVATE_LAYOUT_ROUTES,
   BACKGROUND_IMAGE_ROUTES,
   BASIC_ROUTES,
 } from "@/app/router/routes";
@@ -68,6 +70,16 @@ function App() {
               </Route>
             </Route>
 
+            <Route element={<MainLayout />}>
+              <Route element={<PrivateRoutes />}>
+                {PRIVATE_LAYOUT_ROUTES.map((route) => {
+                  return (
+                    <Route key={route.name} path={route.path()} element={<route.component />} />
+                  );
+                })}
+              </Route>
+            </Route>
+
             <Route element={<PrivateRoutes />}>
               {NOT_LAYOUT_ROUTES.map((route) => {
                 return <Route key={route.name} path={route.path()} element={<route.component />} />;
@@ -76,6 +88,7 @@ function App() {
           </Routes>
         </Suspense>
       </div>
+      <QuickNavigation />
     </>
   );
 }
