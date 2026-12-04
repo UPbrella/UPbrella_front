@@ -196,12 +196,8 @@ export const useGetRentHistories = () => {
     select: (res): TRentHistoriesRes[] =>
       res.data.histories.map((e) => ({
         ...e,
-        rentedAt: e.rentedAt
-          ? dayjs(e.rentedAt).add(9, "h").format("YYYY-MM-DD HH:mm:ss")
-          : e.rentedAt,
-        returnAt: e.returnAt
-          ? dayjs(e.returnAt).add(9, "h").format("YYYY-MM-DD HH:mm:ss")
-          : e.returnAt,
+        rentedAt: e.rentedAt ? dayjs(e.rentedAt).format("YYYY-MM-DD HH:mm:ss") : e.rentedAt,
+        returnAt: e.returnAt ? dayjs(e.returnAt).format("YYYY-MM-DD HH:mm:ss") : e.returnAt,
       })),
   });
 };
